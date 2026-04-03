@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virginia Taramasco</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap');
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #000;
+      --white: #fff;
+      --grey: #ebebeb;
+      --font: 'ABC Diatype', 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+      --fs: 24px;
+      --nav-h: 72px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: var(--fs);
+      font-weight: 700;
+      line-height: normal;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ══════════════════════════════════════════
+     FIXED UI
+  ══════════════════════════════════════════ */
+    #fixed-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      pointer-events: none;
+      mix-blend-mode: difference;
+    }
+
+    #fixed-ui nav {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      display: flex;
+      align-items: flex-end;
+      padding: 0 40px 14px;
+      pointer-events: auto;
+    }
+
+    .nav-inner {
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .n-brand {
+      cursor: pointer;
+    }
+
+    .n-mid {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      cursor: pointer;
+    }
+
+    .n-right {
+      margin-left: auto;
+      cursor: pointer;
+    }
+
+    .n-brand:hover,
+    .n-mid:hover,
+    .n-right:hover {
+      opacity: .5;
+    }
+
+    #back-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: auto;
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: var(--fs);
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #back-btn:hover {
+      opacity: .5;
+    }
+
+    #back-btn.hidden {
+      display: none;
+    }
+
+    /* ══════════════════════════════════════════
+     PAGES
+  ══════════════════════════════════════════ */
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .proj {
+      display: none;
+    }
+
+    .proj.active {
+      display: block;
+    }
+
+    .page.active,
+    .proj.active {
+      animation: fi .3s ease;
+    }
+
+    @keyframes fi {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    /* ══════════════════════════════════════════
+     SHARED SCROLL PRIMITIVES
+  ══════════════════════════════════════════ */
+
+    .sticky-slot {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sticky-slot video,
+    .sticky-slot img.fill {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Modificato: align-items flex-start e padding per matchare Works list */
+    .sticky-text {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      padding: calc(var(--nav-h) + 60px) 40px;
+      background: transparent;
+      mix-blend-mode: difference;
+      pointer-events: none;
+    }
+
+    .sticky-text p {
+      max-width: 1400px;
+      font-size: var(--fs);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--white);
+    }
+
+    .over {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1920/1200;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .row video,
+    .row img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pad-img {
+      object-fit: contain !important;
+      padding: 10%;
+    }
+
+    /* Overlay Website Link */
+    .video-link-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+      color: var(--white);
+      z-index: 10;
+    }
+
+    .row-vh {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .row-vh .col {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .row-vh .col video,
+    .row-vh .col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .row-vertical {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .row-vertical video,
+    .row-vertical img {
+      height: 100%;
+      aspect-ratio: 9/16;
+      object-fit: cover;
+      display: block;
+    }
+
+    .row-yt {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    .row-yt iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .scroll-block {
+      position: relative;
+    }
+
+    /* ══════════════════════════════════════════
+     HOMEPAGE specifics
+  ══════════════════════════════════════════ */
+    #page-home {
+      background: transparent;
+    }
+
+    #page-home .over {
+      background: transparent;
+    }
+
+    #page-home .over-grey {
+      background: transparent;
+    }
+
+    #page-home .over-grey .row {
+      background: transparent;
+    }
+
+    /* ══════════════════════════════════════════
+     WORKS
+  ══════════════════════════════════════════ */
+    #page-works {
+      background: var(--black);
+      min-height: 100vh;
+    }
+
+    .works-inner {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      padding: calc(var(--nav-h) + 60px) 40px 120px;
+    }
+
+    .works-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+
+    .work-item {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      height: 28px;
+      cursor: pointer;
+      width: 100%;
+      transition: opacity .2s;
+    }
+
+    .work-item:hover {
+      opacity: .4;
+    }
+
+    .w-title {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+    }
+
+    .w-year {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+    }
+
+    .w-type {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+
+    /* ══════════════════════════════════════════
+     ABOUT
+  ══════════════════════════════════════════ */
+    #page-about {
+      background: var(--black);
+      min-height: 100vh;
+    }
+
+    .about-inner {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: calc(var(--nav-h) + 60px) 40px 80px;
+      /* Margine 60px come Works */
+    }
+
+    .about-contacts {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      height: 28px;
+      margin-bottom: 80px;
+      position: relative;
+      /* ← AGGIUNGI */
+    }
+
+    .about-contacts a:nth-child(2) {
+      /* ← AGGIUNGI DOPO */
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .about-contacts a:hover {
+      opacity: .4;
+    }
+
+    .about-bio {
+      flex: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .about-bio p {
+      max-width: 1400px;
+    }
+
+    /* ══════════════════════════════════════════
+     PROJECT PAGES
+  ══════════════════════════════════════════ */
+    .proj {
+      background: transparent;
+      color: var(--black);
+    }
+
+    .proj .over {
+      background: transparent;
+    }
+
+    .proj .sticky-slot {
+      background: var(--black);
+    }
+
+    .proj .row {
+      background: transparent;
+    }
+
+    .proj .row-vh {
+      background: transparent;
+    }
+
+    .proj .sticky-text p {
+      color: var(--white);
+    }
+
+    .proj-spacer {
+      height: none;
+      background: var(--grey);
+    }
+
+    /* ══════════════════════════════════════════
+     MENU MOBILE — nascosto su desktop
+  ══════════════════════════════════════════ */
+    .n-menu {
+      display: none;
+    }
+
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: var(--black);
+      flex-direction: column;
+      padding: 20px 20px 40px;
+    }
+
+    #mobile-menu.open {
+      display: flex;
+    }
+
+    .menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 48px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .menu-close {
+      cursor: pointer;
+    }
+
+    .menu-close:hover {
+      opacity: .5;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex: 1;
+    }
+
+    .menu-links span {
+      font-size: clamp(52px, 14vw, 96px);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .menu-links span:hover {
+      opacity: .5;
+    }
+
+    .mobile-only {
+      display: none !important;
+    }
+
+    /* ══════════════════════════════════════════
+     MOBILE ≤ 768px
+  ══════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .mobile-only {
+        display: block !important;
+      }
+
+      .desktop-only {
+        display: none !important;
+      }
+
+      :root {
+        --fs: 16px;
+        --nav-h: 52px;
+      }
+
+      /* nav: nascondo works e about, mostro menu */
+      .n-mid {
+        display: none;
+      }
+
+      .n-right {
+        display: none;
+      }
+
+      .n-menu {
+        display: block;
+        margin-left: auto;
+        cursor: pointer;
+      }
+
+      .n-menu:hover {
+        opacity: .5;
+      }
+
+      /* back-btn */
+      #back-btn {
+        font-size: 14px;
+        bottom: 14px;
+      }
+
+      /* sticky-text */
+      .sticky-text {
+        padding: calc(var(--nav-h) + 20px) 20px 0;
+      }
+
+      .sticky-text p {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* row: mantieni proporzione originale ma scala a schermo intero */
+      .row {
+        aspect-ratio: 16/10;
+      }
+
+      /* row-vh: stack verticale su mobile */
+      .row-vh {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .row-vh .col {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 9/16;
+      }
+
+      /* row-vertical: stack verticale su mobile */
+      .row-vertical {
+        height: auto;
+      }
+
+      .row-vertical video,
+      .row-vertical img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 9/16;
+      }
+
+      .mobile-hide {
+        display: none !important;
+      }
+
+      .pad-img {
+        padding: 0 !important;
+      }
+
+      /* All .over items display as individual 100vh vertical boxes with full margins */
+      .page .over,
+      .proj .over {
+        height: auto;
+        gap: 0;
+        padding: 0;
+      }
+
+      .page .over>.row,
+      .page .over>.row-vertical,
+      .page .over>.row-yt,
+      .proj .over>.row,
+      .proj .over>.row-vertical,
+      .proj .over>.row-yt,
+      .page .row-vh>.col,
+      .proj .row-vh>.col {
+        height: 100vh !important;
+        padding: 20px;
+        flex: none;
+        aspect-ratio: auto !important;
+      }
+
+      .page .over>.row-vh,
+      .proj .over>.row-vh {
+        height: auto !important;
+        padding: 0 !important;
+        gap: 0;
+      }
+
+      #page-home .over-grey>* {
+        height: calc(200vh / 3) !important;
+      }
+
+      .page .over>.row>video,
+      .page .over>.row>img,
+      .page .over>.row-vertical>video,
+      .page .over>.row-vertical>img,
+      .page .row-vh>.col>video,
+      .page .row-vh>.col>img,
+      .proj .over>.row>video,
+      .proj .over>.row>img,
+      .proj .over>.row-vertical>video,
+      .proj .over>.row-vertical>img,
+      .proj .row-vh>.col>video,
+      .proj .row-vh>.col>img {
+        width: 100% !important;
+        height: 100% !important;
+        aspect-ratio: auto !important;
+        object-fit: contain !important;
+      }
+
+      .page .over>.row-yt>iframe,
+      .proj .over>.row-yt>iframe {
+        width: 100% !important;
+        height: 100% !important;
+        aspect-ratio: auto !important;
+      }
+
+      .page .over>*>.cover-mobile,
+      .proj .over>*>.cover-mobile {
+        object-fit: cover !important;
+      }
+
+      /* ── WORKS mobile ── */
+      .works-inner {
+        padding: calc(var(--nav-h) + 24px) 20px 80px;
+      }
+
+      .works-list {
+        gap: 28px;
+      }
+
+      .work-item {
+        height: auto;
+        justify-content: center;
+      }
+
+      .w-year {
+        display: none;
+      }
+
+      .w-type {
+        display: none;
+      }
+
+      .w-title {
+        position: static;
+        width: 100%;
+        text-align: center;
+        font-size: var(--fs);
+      }
+
+      /* ── ABOUT mobile ── */
+      .about-inner {
+        padding: calc(var(--nav-h) + 24px) 20px 80px;
+      }
+
+      .about-contacts {
+        flex-direction: column;
+        height: auto;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 32px;
+      }
+
+      .about-contacts a:nth-child(2) {
+        position: static;
+        left: auto;
+        transform: none;
+      }
+
+      .about-bio p {
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      /* ── proj-text mobile ── */
+      .proj-text {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="fixed-ui">
+    <nav>
+      <div class="nav-inner">
+        <span class="n-brand" onclick="showPage('home')">Virginia Taramasco</span>
+        <span class="n-mid" onclick="showPage('works')">Works</span>
+        <span class="n-right" onclick="showPage('about')">About</span>
+        <!-- mobile: About diventa Menu -->
+        <span class="n-menu" onclick="openMenu()">Menu</span>
+      </div>
+    </nav>
+    <button id="back-btn" onclick="handleBack()">Back to top</button>
+  </div>
+
+  <!-- MENU MOBILE OVERLAY -->
+  <div id="mobile-menu" aria-hidden="true">
+    <div class="menu-top">
+      <span onclick="closeMenu(); showPage('home')">Virginia Taramasco</span>
+      <span class="menu-close" onclick="closeMenu()">Close</span>
+    </div>
+    <nav class="menu-links">
+      <span onclick="closeMenu(); showPage('works')">Works</span>
+      <span onclick="closeMenu(); showPage('about')">About</span>
+    </nav>
+  </div>
+
+  <div id="page-home" class="page active">
+    <div class="sticky-text">
+      <p>
+        I'm Virginia Taramasco, a multidisciplinary designer. I've studied Communication Design at Politecnico di
+        Milano.<br>
+        I work in branding, editorial design, and 3D modeling. I always strive to create original projects while
+        maintaining a rational design approach
+      </p>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot">
+        <video src="assets/home/home_video_01.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="over">
+        <div class="row" onclick="showProject('tego')">
+          <img class="desktop-only pad-img" src="assets/home/home_img_01.webp" alt="">
+          <video class="mobile-only" src="assets/tego/tego_video_02.webm" autoplay muted loop playsinline></video>
+        </div>
+        <div class="row" onclick="showProject('tego')">
+          <img src="assets/home/home_img_02.webp" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot">
+        <video src="assets/home/home_video_02.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="over">
+        <div class="row" onclick="showProject('entanglement')">
+          <video src="assets/home/home_video_03.webm" autoplay muted loop playsinline></video>
+        </div>
+        <div class="row" onclick="showProject('entanglement')">
+          <img class="desktop-only pad-img" src="assets/home/home_img_03.webp" alt="">
+          <video class="mobile-only" src="assets/entanglement/entanglement_video_04.webm" autoplay muted loop
+            playsinline></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot">
+        <video src="assets/home/home_video_04.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="over">
+        <div class="row-vertical" onclick="showProject('leontophone')">
+          <video src="assets/home/home_video_05.webm" autoplay muted loop playsinline></video>
+        </div>
+        <div class="row" onclick="showProject('leontophone')">
+          <img class="desktop-only pad-img" src="assets/home/home_img_04.webp" alt="">
+          <img class="mobile-only" src="assets/leontophone/leontophone_img_01.webp" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot">
+        <video src="assets/home/home_video_06.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="over">
+        <div class="row-vh" onclick="showProject('olimpiadi')">
+          <div class="col"><video src="assets/home/home_video_07.webm" autoplay muted loop playsinline></video></div>
+          <div class="col mobile-hide"><video src="assets/home/home_video_08.webm" autoplay muted loop
+              playsinline></video></div>
+          <div class="col mobile-hide"><video src="assets/home/home_video_09.webm" autoplay muted loop
+              playsinline></video></div>
+        </div>
+        <div class="row" onclick="showProject('olimpiadi')">
+          <video class="desktop-only" src="assets/home/home_video_10.webm" autoplay muted loop playsinline></video>
+          <video class="mobile-only" src="assets/home/home_video_09.webm" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot" style="background:var(--grey);">
+        <img src="assets/home/home_img_05.webp" class="fill" alt="">
+      </div>
+      <div class="over over-grey">
+        <div class="row mobile-only" onclick="showProject('monte')">
+          <img src="assets/monte/monte_img_06.webp" alt="">
+        </div>
+        <div class="row" onclick="showProject('monte')">
+          <img src="assets/home/home_img_06.webp" alt="">
+        </div>
+        <div class="row" onclick="showProject('monte')">
+          <img src="assets/home/home_img_07.webp" alt="">
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-block">
+      <div class="sticky-slot">
+        <video src="assets/home/home_video_11.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="over">
+        <div class="row" onclick="showProject('graphic')">
+          <img src="assets/home/home_img_08.webp" alt="">
+        </div>
+        <div class="row" onclick="showProject('graphic')">
+          <img class="pad-img" src="assets/home/home_img_09.webp" alt="">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-works" class="page">
+    <div class="works-inner">
+      <div class="works-list">
+        <div class="work-item" onclick="showProject('olimpiadi')">
+          <span class="w-title">Visioni d'alta quota</span>
+          <span class="w-year">2026</span>
+          <span class="w-type">Motion Graphics, Urban Art</span>
+        </div>
+        <div class="work-item" onclick="showProject('leontophone')">
+          <span class="w-title">Leontophone</span>
+          <span class="w-year">2026</span>
+          <span class="w-type">3D Animation</span>
+        </div>
+        <div class="work-item" onclick="showProject('entanglement')">
+          <span class="w-title">Entanglement</span>
+          <span class="w-year">2025</span>
+          <span class="w-type">Branding, UX/UI Design</span>
+        </div>
+        <div class="work-item" onclick="showProject('tego')">
+          <span class="w-title">TEGO</span>
+          <span class="w-year">2025</span>
+          <span class="w-type">Branding, UX/UI Design</span>
+        </div>
+        <div class="work-item" onclick="showProject('monte')">
+          <span class="w-title">Monte San Giorgio</span>
+          <span class="w-year">2024</span>
+          <span class="w-type">Branding, UX/UI Design</span>
+        </div>
+        <div class="work-item" onclick="showProject('graphic')">
+          <span class="w-title">Selected Graphic Works</span>
+          <span class="w-year">2022-2026</span>
+          <span class="w-type">Graphic Design</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-about" class="page">
+    <div class="about-inner">
+      <div class="about-contacts">
+        <a href="mailto:virgitaramasco@gmail.com">virgitaramasco@gmail.com</a>
+        <a href="https://www.instagram.com/virginiataramasco/" target="_blank">@virginiataramasco</a>
+        <a href="https://www.linkedin.com/in/virginia-taramasco-a79990298/" target="_blank">Linkedin</a>
+      </div>
+      <div class="about-bio">
+        <p>I'm Virginia Taramasco, a multidisciplinary designer. I've studied Communication Design at Politecnico di
+          Milano.<br>I work in branding, editorial design, and 3D modeling. I always strive to create original projects
+          while maintaining a rational design approach</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="proj-tego" class="proj">
+    <div class="sticky-slot">
+      <video src="assets/tego/tego_video_01.webm" autoplay muted loop playsinline></video>
+    </div>
+    <div class="sticky-text">
+      <p>TEGO<br><br>What if electromagnetic waves were used to control the population?<br><br>TEGO is an emerging
+        fashion brand that produces the Anti-EMF jacket™, a descendant of the tin foil hat, a device traditionally used
+        to protect against mind control. The jacket is in a constant state of detection: when it comes into direct
+        contact with an electronic device, it begins to inflate its special protective spikes, shielding the wearer. On
+        the jacket's display, it is possible to see who is allegedly behind the signal: aliens, the government, or big
+        corporations?</p>
+    </div>
+    <div class="over">
+      <div class="row"><img class="pad-img" src="assets/tego/tego_img_01.webp" alt=""></div>
+      <div class="row-vh">
+        <div class="col"><img src="assets/tego/tego_img_02.webp" alt=""></div>
+        <div class="col"><video src="assets/tego/tego_video_02.webm" autoplay muted loop playsinline></video></div>
+        <div class="col"><img src="assets/tego/tego_img_03.webp" alt=""></div>
+      </div>
+      <div class="row"><img src="assets/tego/tego_img_04.webp" alt=""></div>
+      <div class="row-yt">
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID?rel=0&modestbranding=1" allowfullscreen></iframe>
+      </div>
+      <div class="row-vertical">
+        <video src="assets/tego/tego_video_03.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="row"><img src="assets/tego/tego_img_05.webp" alt=""></div>
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <div id="proj-entanglement" class="proj">
+    <div class="sticky-slot">
+      <video src="assets/entanglement/entanglement_video_01.webm" autoplay muted loop playsinline></video>
+    </div>
+    <div class="sticky-text">
+      <p>Entanglement<br><br>The entanglement is a phenomenon in which particles become interconnected, so that the
+        state of one is correlated with that of another, regardless of the distance separating them. This podcast
+        explores the relationship between seemingly opposing realms: the human, the non-human, and quantum art.</p>
+    </div>
+    <div class="over">
+      <div class="row"><img src="assets/entanglement/entanglement_img_01.webp" alt=""></div>
+      <div class="row"><video src="assets/entanglement/entanglement_video_02.webm" autoplay muted loop
+          playsinline></video></div>
+      <div class="row"><img class="pad-img" src="assets/entanglement/entanglement_img_02.webp" alt=""></div>
+      <div class="row-vertical">
+        <video src="assets/entanglement/entanglement_video_03.webm" autoplay muted loop playsinline></video>
+      </div>
+      <div class="row">
+        <video src="assets/entanglement/entanglement_video_04.webm" autoplay muted loop playsinline></video>
+        <a href="https://at-tom.github.io/ENTANGLEMENT-PODCAST/" target="_blank" class="video-link-overlay">Website</a>
+      </div>
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <div id="proj-leontophone" class="proj">
+    <div class="sticky-slot">
+      <video src="assets/leontophone/leontophone_video_01.webm" autoplay muted loop playsinline></video>
+    </div>
+    <div class="sticky-text">
+      <p>Leontophone<br><br>Video created for Common Index, a collective installation aimed at creating a mythological
+        bestiary.<br><br>Hosted in Milan at TXT Studio, Common Index presents an interactive installation that shapes
+        the environment in which these creatures exist: the presence, movement, and sound of visitors ripple through the
+        space, allowing the creatures to influence one another and transform together, weaving a shared ecosystem in
+        constant flux.</p>
+    </div>
+    <div class="over">
+      <div class="row"><img src="assets/leontophone/leontophone_img_01.webp" alt=""></div>
+      <div class="row"><video src="assets/leontophone/leontophone_video_02.webm" autoplay muted loop
+          playsinline></video></div>
+      <div class="row-vh">
+        <div class="col"><img src="assets/leontophone/leontophone_img_02.webp" alt=""></div>
+        <div class="col"><video src="assets/leontophone/leontophone_video_03.webm" autoplay muted loop
+            playsinline></video></div>
+        <div class="col"><img src="assets/leontophone/leontophone_img_03.webp" alt=""></div>
+      </div>
+      <div class="row"><img class="pad-img" src="assets/leontophone/leontophone_img_04.webp" alt=""></div>
+      <div class="row-vertical">
+        <video src="assets/leontophone/leontophone_video_04.webm" autoplay muted loop playsinline></video>
+      </div>
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <div id="proj-graphic" class="proj">
+    <div class="sticky-slot">
+      <video src="assets/graphic/graphic_video_01.webm" autoplay muted loop playsinline></video>
+    </div>
+    <div class="sticky-text">
+      <p>Selected graphic works</p>
+    </div>
+    <div class="over">
+      <div class="row"><img class="pad-img" src="assets/graphic/graphic_img_01.webp" alt=""></div>
+      <div class="row"><img src="assets/graphic/graphic_img_02.webp" alt=""></div>
+      <div class="row"><img class="pad-img" src="assets/graphic/graphic_img_03.webp" alt=""></div>
+      <div class="row"><video class="pad-img" src="assets/graphic/graphic_video_02.webm" autoplay muted loop playsinline></video></div>
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <div id="proj-olimpiadi" class="proj">
+    <div class="sticky-slot">
+      <video src="assets/olimpiadi/olimpiadi_video_01.webm" autoplay muted loop playsinline></video>
+    </div>
+    <div class="sticky-text">
+      <p>Motion graphics video selected for the project Visioni d'Alta Quota and developed during an artist residency at
+        the MEET Digital Culture Center.<br><br>Starting January 30, the video will be screened on urban LED displays in
+        Milan, Brescia, and Bergamo during the 2026 Winter Olympics.<br><br>In this way, public spaces are transformed
+        into digital art installations, where local heritage and aesthetic experimentation engage in dialogue within the
+        flow of everyday urban life.</p>
+    </div>
+    <div class="over">
+      <div class="row"><img class="pad-img" src="assets/olimpiadi/olimpiadi_img_01.webp" alt=""></div>
+      <div class="row-vh">
+        <div class="col"><video src="assets/olimpiadi/olimpiadi_video_02.webm" autoplay muted loop playsinline></video>
+        </div>
+        <div class="col"><video src="assets/olimpiadi/olimpiadi_video_03.webm" autoplay muted loop playsinline></video>
+        </div>
+        <div class="col"><video src="assets/olimpiadi/olimpiadi_video_04.webm" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+      <div class="row"><img src="assets/olimpiadi/olimpiadi_img_02.webp" alt=""></div>
+      <div class="row"><img src="assets/olimpiadi/olimpiadi_img_03.webp" alt=""></div>
+      <div class="row">
+        <video src="assets/olimpiadi/olimpiadi_video_05.webm" autoplay muted loop playsinline></video>
+      </div>
+
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <div id="proj-monte" class="proj">
+    <div class="sticky-slot" style="background:var(--grey);">
+      <img src="assets/monte/monte_img_01.webp" class="fill" alt="">
+    </div>
+    <div class="sticky-text">
+      <p>Monte San Giorgio is a UNESCO archaeological site where Triassic marine life fossils have been
+        discovered.<br><br>The findings are divided between Italy and Switzerland, and are housed in two different
+        museums.<br><br>The rebranding project aims to create a shared identity for both institutions, differentiated by
+        color, in order to establish a transnational nature trail experience. This would be supported by an app designed
+        to explore both the surrounding landscape and the fossils exhibited in the museums.<br><br>The logo, inspired by
+        the natural element of fire, has an irregular shape that echoes the texture of rock.</p>
+    </div>
+    <div class="over">
+      <div class="row"><img src="assets/monte/monte_img_02.webp" alt=""></div>
+      <div class="row"><img src="assets/monte/monte_img_03.webp" alt=""></div>
+      <div class="row"><img src="assets/monte/monte_img_04.webp" alt=""></div>
+      <div class="row"><img src="assets/monte/monte_img_05.webp" alt=""></div>
+      <div class="row"><img src="assets/monte/monte_img_06.webp" alt=""></div>
+      <div class="row"><img src="assets/monte/monte_img_07.webp" alt=""></div>
+    </div>
+    <div class="proj-spacer"></div>
+  </div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script>
+    const PAGES = ['home', 'works', 'about'];
+    const PROJS = ['tego', 'entanglement', 'leontophone', 'graphic', 'olimpiadi', 'monte'];
+    let ctx = 'home';
+
+    function hideAll() {
+      PAGES.forEach(p => { const e = document.getElementById('page-' + p); if (e) e.style.display = 'none'; });
+      PROJS.forEach(p => { const e = document.getElementById('proj-' + p); if (e) e.style.display = 'none'; });
+    }
+
+    function showPage(name) {
+      hideAll();
+      document.getElementById('page-' + name).style.display = 'block';
+      ctx = name;
+      window.scrollTo(0, 0);
+      updateBtn();
+    }
+
+    function showProject(name) {
+      hideAll();
+      document.getElementById('proj-' + name).style.display = 'block';
+      ctx = 'project';
+      window.scrollTo(0, 0);
+      updateBtn();
+    }
+
+    function handleBack() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateBtn() {
+      const btn = document.getElementById('back-btn');
+      // Nascondi pulsante in About e Works
+      if (ctx === 'about' || ctx === 'works') {
+        btn.classList.add('hidden');
+      } else {
+        btn.classList.remove('hidden');
+        btn.textContent = 'Back to top';
+      }
+    }
+
+    function openMenu() {
+      const m = document.getElementById('mobile-menu');
+      m.classList.add('open');
+      m.setAttribute('aria-hidden', 'false');
+    }
+    function closeMenu() {
+      const m = document.getElementById('mobile-menu');
+      m.classList.remove('open');
+      m.setAttribute('aria-hidden', 'true');
+    }
+
+    hideAll();
+    document.getElementById('page-home').style.display = 'block';
+    updateBtn();
+  </script>
+</body>
+
+</html>
